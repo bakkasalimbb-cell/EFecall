@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "EFecall user profile including phone verification, status, and active server preference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "email": { "type": "string", "description": "Google account email" },
+        "phoneNumber": { "type": "string", "description": "Local phone digits" },
+        "countryCode": { "type": "string", "description": "Dial code e.g. +968" },
+        "countryName": { "type": "string", "description": "Country name e.g. Oman" },
+        "phoneVerified": { "type": "boolean", "description": "Whether OTP verification completed" },
+        "about": { "type": "string", "description": "About status text" },
+        "photoUrl": { "type": "string", "description": "Profile image URL or content URI" },
+        "blocked": { "type": "boolean", "description": "Admin block flag" },
+        "active": { "type": "boolean", "description": "Active status flag" },
+        "selectedServerId": { "type": "string", "description": "Preferred free calling server ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "countryCode", "countryName", "phoneVerified", "blocked", "active", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin UID marker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "CountryConfig": {
+      "title": "CountryConfig",
+      "description": "Supported country & dial code managed by Admin Panel.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "dialCode": { "type": "string" },
+        "flagEmoji": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "dialCode", "flagEmoji", "enabled", "createdAt", "updatedAt"]
+    },
+    "VoiceServer": {
+      "title": "VoiceServer",
+      "description": "Calling relay server including free calling servers managed by Admin Panel.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "region": { "type": "string" },
+        "host": { "type": "string" },
+        "port": { "type": "integer" },
+        "freeServer": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "latencyMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "region", "host", "port", "freeServer", "active", "latencyMs", "createdAt", "updatedAt"]
+    },
+    "ContactEntry": {
+      "title": "ContactEntry",
+      "description": "User's saved contact.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "statusNote": { "type": "string" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "countryCode", "phoneNumber", "favorite", "createdAt", "updatedAt"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "Voice or video call history item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerPhone": { "type": "string" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "direction": { "type": "string", "enum": ["OUTGOING", "INCOMING", "MISSED"] },
+        "durationSec": { "type": "integer" },
+        "serverName": { "type": "string" },
+        "freeCall": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "peerName", "peerPhone", "callType", "direction", "durationSec", "serverName", "freeCall", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Chat conversation metadata.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "peerName": { "type": "string" },
+        "peerPhone": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "PHOTO", "VIDEO", "VOICE", "FILE", "CALL"] },
+        "unreadCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "peerName", "peerPhone", "lastMessage", "lastMessageType", "unreadCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["TEXT", "PHOTO", "VIDEO", "VOICE", "FILE", "CALL"] },
+        "text": { "type": "string" },
+        "mediaName": { "type": "string" },
+        "mediaMeta": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "participantUids", "messageType", "text", "durationSec", "createdAt"]
+    },
+    "PhoneDirectory": {
+      "title": "PhoneDirectory",
+      "description": "Normalized phone-to-UID lookup for real-time call routing.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "phoneDisplay": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "displayName", "phoneDisplay", "updatedAt"]
+    },
+    "CallSignal": {
+      "title": "CallSignal",
+      "description": "Real-time incoming/outgoing VoIP call signaling document.",
+      "type": "object",
+      "properties": {
+        "callerUid": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerPhone": { "type": "string" },
+        "calleeUid": { "type": "string" },
+        "calleePhone": { "type": "string" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "serverName": { "type": "string" },
+        "freeCall": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["RINGING", "ACCEPTED", "DECLINED", "ENDED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerUid", "callerName", "callerPhone", "calleeUid", "calleePhone", "callType", "serverName", "freeCall", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and verification state"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role grants"
+    },
+    "/countries/{countryId}": {
+      "schema": { "$ref": "#/entities/CountryConfig" },
+      "description": "Supported countries and dial codes"
+    },
+    "/servers/{serverId}": {
+      "schema": { "$ref": "#/entities/VoiceServer" },
+      "description": "Free and standard calling relay servers"
+    },
+    "/phone_directory/{phoneId}": {
+      "schema": { "$ref": "#/entities/PhoneDirectory" },
+      "description": "Normalized phone lookup for real-time calling"
+    },
+    "/call_signals/{signalId}": {
+      "schema": { "$ref": "#/entities/CallSignal" },
+      "description": "Real-time call signaling alerts"
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/ContactEntry" },
+      "description": "User contacts subcollection"
+    },
+    "/users/{userId}/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallLog" },
+      "description": "User call history subcollection"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Chat threads"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages in a chat thread"
+    }
+  }
+}

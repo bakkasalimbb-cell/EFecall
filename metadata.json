@@ -1,0 +1,6 @@
+{
+  "name": "EFecall",
+  "description": "EFecall messaging, voice & video calling, contacts, profile, and admin management Android app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
