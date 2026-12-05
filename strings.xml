@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">EFecall</string>
+    <string name="tagline_free_calls">Free HD Voice, Video &amp; Encrypted Messaging</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="continue_label">Continue</string>
+    <string name="verify_otp_label">Verify &amp; Continue</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_calls">Calls</string>
+    <string name="nav_contacts">Contacts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="logout_label">Logout</string>
+    <string name="admin_panel_title">Admin Panel</string>
+    <string name="settings_title">Settings</string>
+    <string name="free_server_badge">FREE SERVER</string>
+</resources>
